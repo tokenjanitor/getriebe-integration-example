@@ -1,0 +1,125 @@
+* {
+	box-sizing: border-box;
+}
+:root {
+	color: #142b38;
+	background: #eef3f5;
+	font:
+		16px / 1.5 "Avenir Next",
+		Avenir,
+		system-ui,
+		sans-serif;
+}
+body {
+	margin: 0;
+}
+header {
+	align-items: center;
+	background: #143a4c;
+	color: white;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	justify-content: space-between;
+	padding: 0.8rem clamp(1rem, 4vw, 3rem);
+}
+header nav,
+.actions,
+.session {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+header a {
+	color: #d9eff8;
+	text-underline-offset: 0.2em;
+}
+main {
+	margin: 0 auto;
+	max-width: 68rem;
+	padding: clamp(1rem, 4vw, 3rem);
+}
+h1 {
+	font-size: clamp(2rem, 5vw, 3.25rem);
+	line-height: 1.1;
+	letter-spacing: -0.04em;
+	margin: 0 0 1rem;
+}
+.panel {
+	background: white;
+	border-top: 3px solid #3f819b;
+	margin-bottom: 1rem;
+	padding: 1.25rem;
+}
+.panel h2 {
+	margin: 0 0 0.65rem;
+}
+.panel p {
+	max-width: 55ch;
+}
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	align-items: start;
+	gap: 1rem;
+}
+.session {
+	margin-bottom: 1rem;
+}
+form {
+	display: grid;
+	max-width: 27rem;
+	justify-items: start;
+	gap: 0.75rem;
+}
+form label {
+	display: grid;
+	width: 100%;
+	gap: 0.25rem;
+}
+input {
+	font: inherit;
+	padding: 0.35rem 0.5rem;
+	width: 100%;
+	border: 1px solid #7795a4;
+}
+button {
+	cursor: pointer;
+}
+form button,
+.actions button,
+.session button,
+.order button {
+	background: white;
+	border: 1px solid #28708c;
+	color: #143a4c;
+	font: inherit;
+	padding: 0.4rem 0.7rem;
+}
+form button:not(:disabled):hover,
+.actions button:not(:disabled):hover {
+	background: #d9eff8;
+}
+button:disabled {
+	cursor: default;
+	opacity: 0.65;
+}
+.order {
+	margin-top: 1rem;
+}
+.feedback [role="alert"] {
+	color: #9a2222;
+}
+:focus-visible {
+	outline: 3px solid #0074a0;
+	outline-offset: 3px;
+}
+@media (max-width: 48rem) {
+	.columns {
+		display: block;
+	}
+	.columns > div:empty {
+		display: none;
+	}
+}

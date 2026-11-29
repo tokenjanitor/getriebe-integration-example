@@ -1,0 +1,30 @@
+{
+	"name": "getriebe-integration-example",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.23.0",
+	"engines": {
+		"node": ">=26.13.1 <27"
+	},
+	"scripts": {
+		"build": "pnpm typecheck && vite build",
+		"dev": "vite",
+		"typecheck": "tsc --noEmit",
+		"test:integration": "playwright test",
+		"prepare:release": "node scripts/prepare-release.ts"
+	},
+	"dependencies": {
+		"@getriebe/http-client": "0.1.0",
+		"@getriebe/worklist": "0.1.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.65.1",
+		"@types/node": "26.6.11",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"typescript": "7.0.2",
+		"vite": "8.3.8"
+	}
+}

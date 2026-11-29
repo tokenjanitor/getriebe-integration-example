@@ -1,0 +1,33 @@
+services:
+  example:
+    image: ${GETRIEBE_EXAMPLE_IMAGE:?Set the order approval example image}
+    depends_on: [modeler, admin]
+    ports:
+      - "127.0.0.1:${GETRIEBE_EXAMPLE_PORT:-8080}:8080"
+  server:
+    image: ${GETRIEBE_SERVER_IMAGE:?Set the Getriebe server image}
+    network_mode: service:example
+    environment:
+      GETRIEBE_HOST: 127.0.0.1
+      GETRIEBE_PORT: "3000"
+      GETRIEBE_DEMO: "true"
+      GETRIEBE_EXAMPLES: "true"
+      GETRIEBE_STORAGE: sqlite
+      GETRIEBE_SQLITE_PATH: /data/getriebe.sqlite
+    volumes:
+      - workflow-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - "-e"
+        - "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  modeler:
+    image: ${GETRIEBE_MODELER_IMAGE:?Set the Modeler image}
+  admin:
+    image: ${GETRIEBE_ADMIN_IMAGE:?Set the Admin image}
+volumes:
+  workflow-data:
