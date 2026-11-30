@@ -12,6 +12,10 @@ name: Container image
         description: Publish the image to GitHub Container Registry
         type: boolean
         default: false
+      latest:
+        description: Also tag the published image as latest
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -62,6 +66,7 @@ jobs:
         env:
           REPOSITORY: ${{ github.repository }}
           VERSION: ${{ inputs.version }}
+          LATEST: ${{ inputs.publish && inputs.latest }}
         run: |
           name="ghcr.io/${REPOSITORY}"
           name="${name,,}"
@@ -74,6 +79,7 @@ jobs:
             echo 'tags<<EOF'
             printf '%s:sha-%s\n' "$name" "$GITHUB_SHA"
             if [[ -n "$VERSION" ]]; then printf '%s:%s\n' "$name" "$VERSION"; fi
+            if [[ "$LATEST" == 'true' ]]; then printf '%s:latest\n' "$name"; fi
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
 
