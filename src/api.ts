@@ -32,7 +32,7 @@ export async function startOrder(amount: string): Promise<Order> {
 	);
 	if (!model?.defaultVersionId)
 		throw new Error(
-			"Deploy the order approval BPMN model before starting an order.",
+			"The demo server has no runnable Order approval model. Check that it started with the bundled examples enabled.",
 		);
 	return post("/models/" + encodeURIComponent(model.id) + "/instances", {
 		versionId: model.defaultVersionId,

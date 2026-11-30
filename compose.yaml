@@ -1,11 +1,11 @@
 services:
   example:
-    image: ${GETRIEBE_EXAMPLE_IMAGE:?Set the order approval example image}
+    image: ${GETRIEBE_EXAMPLE_IMAGE:-ghcr.io/tokenjanitor/getriebe-integration-example:latest}
     depends_on: [modeler, admin]
     ports:
       - "127.0.0.1:${GETRIEBE_EXAMPLE_PORT:-8080}:8080"
   server:
-    image: ${GETRIEBE_SERVER_IMAGE:?Set the Getriebe server image}
+    image: ${GETRIEBE_SERVER_IMAGE:-ghcr.io/tokenjanitor/getriebe-ts:latest}
     network_mode: service:example
     environment:
       GETRIEBE_HOST: 127.0.0.1
@@ -26,8 +26,8 @@ services:
       timeout: 3s
       retries: 30
   modeler:
-    image: ${GETRIEBE_MODELER_IMAGE:?Set the Modeler image}
+    image: ${GETRIEBE_MODELER_IMAGE:-ghcr.io/tokenjanitor/getriebe-modeler:latest}
   admin:
-    image: ${GETRIEBE_ADMIN_IMAGE:?Set the Admin image}
+    image: ${GETRIEBE_ADMIN_IMAGE:-ghcr.io/tokenjanitor/getriebe-admin:latest}
 volumes:
   workflow-data:

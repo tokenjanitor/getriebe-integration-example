@@ -12,24 +12,11 @@ async function signIn(page: Page, username: string, button = "Sign in") {
 	await page.getByRole("button", { name: button, exact: true }).click();
 }
 
-test("deploys, requests and approves an order across a server restart", async ({
+test("approves a preloaded order across a server restart", async ({
 	baseURL,
 	browser,
 	page,
 }) => {
-	await page.goto("/modeler/");
-	await signIn(page, "admin", "Connect");
-	await expect(page.getByText(/^Live profile from/)).toBeVisible();
-	await page.locator("input[type=file]").setInputFiles(fixture);
-	await expect(page.locator(".document")).toHaveText("order-approval");
-	const deploymentReply = page.waitForResponse(
-		(response) =>
-			response.url().endsWith("/api/v1/deployments") &&
-			response.request().method() === "POST",
-	);
-	await page.getByRole("button", { name: "Validate and deploy" }).click();
-	expect((await deploymentReply).status()).toBe(201);
-
 	const requester = await browser.newPage(baseURL ? { baseURL } : {});
 	const reviewer = await browser.newPage(baseURL ? { baseURL } : {});
 	try {
@@ -100,4 +87,20 @@ test("deploys, requests and approves an order across a server restart", async ({
 	} finally {
 		await Promise.all([requester.close(), reviewer.close()]);
 	}
+});
+
+test("deploys the order model through the Modeler", async ({ page }) => {
+	await page.goto("/modeler/");
+	await signIn(page, "admin", "Connect");
+	await expect(page.getByText(/^Live profile from/)).toBeVisible();
+	await page.locator("input[type=file]").setInputFiles(fixture);
+	await expect(page.locator(".document")).toHaveText("order-approval");
+	const deploymentReply = page.waitForResponse(
+		(response) =>
+			response.url().endsWith("/api/v1/deployments") &&
+			response.request().method() === "POST",
+	);
+	await page.getByRole("button", { name: "Validate and deploy" }).click();
+	expect((await deploymentReply).status()).toBe(201);
+
 });
