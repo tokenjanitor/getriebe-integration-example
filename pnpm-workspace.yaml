@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - '@getriebe/http-client@0.1.0'
+  - '@getriebe/worklist@0.1.0'
