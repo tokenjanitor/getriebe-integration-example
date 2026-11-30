@@ -28,7 +28,8 @@ startup.
 When you are ready to explore the model, open **Modeler**, connect as
 `admin` with password `admin`, and import **Order BPMN** from the app.
 Select **Validate and deploy** to create a runnable version. **Getriebe
-Admin** can be opened with the same admin account to inspect process problems.
+Admin** can be opened with the same admin account. Choose **Problems** to
+inspect process problems.
 
 Run `docker compose down` to stop the demo. Add `--volumes` to remove the
 demo database as well. The [HTTP example](examples/http/) runs the same

@@ -74,16 +74,18 @@ test("approves a preloaded order across a server restart", async ({
 		).toBeVisible();
 
 		await page.goto("/backoffice/");
-		if (
-			await page
-				.getByRole("button", { name: "Sign in", exact: true })
-				.isVisible()
-		) {
+		const signInButton = page.getByRole("button", { name: "Sign in", exact: true });
+		const dashboard = page.getByRole("heading", { name: "Operations dashboard" });
+		await expect(signInButton.or(dashboard)).toBeVisible();
+		if (await signInButton.isVisible()) {
 			await signIn(page, "admin");
 		}
-		await expect(
-			page.getByRole("heading", { name: "Process problems" }),
-		).toBeVisible();
+		await expect(dashboard).toBeVisible();
+		await page
+			.getByRole("navigation", { name: "Administration" })
+			.getByRole("link", { name: "Problems", exact: true })
+			.click();
+		await expect(page.getByRole("heading", { name: "Process problems" })).toBeVisible();
 	} finally {
 		await Promise.all([requester.close(), reviewer.close()]);
 	}
@@ -102,5 +104,4 @@ test("deploys the order model through the Modeler", async ({ page }) => {
 	);
 	await page.getByRole("button", { name: "Validate and deploy" }).click();
 	expect((await deploymentReply).status()).toBe(201);
-
 });
