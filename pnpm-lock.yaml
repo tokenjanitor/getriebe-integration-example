@@ -274,10 +274,10 @@ packages:
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
   '@getriebe/http-client@0.1.0':
-    resolution: {integrity: sha512-ZYpQ/sWpmAduLcA80vaafI+QdM3d3cpPB09Vy5a0HrZ5n88iBPJNfh5ts2W0nvR+fX6JTnyYmDcKLLyeMc73Ng==}
+    resolution: {integrity: sha512-3FeF6CaeWNKX4JNepblLugu97xuyfNCM2ITKdjgsYZkCGsqDJWVL2mlPXVr26paVaZqV3YTdDKktf8fU7/bDMQ==}
 
   '@getriebe/worklist@0.1.0':
-    resolution: {integrity: sha512-3V2YjhLrwXWlSlUOfOJLITQq/4D1rJuUXJom1GIRE/jxTQbtYPxzpokwyzRelIZewIpjvUEF5H95yYTu423JGQ==}
+    resolution: {integrity: sha512-R/QNLIeKoW9hVn/P0uHEVUbEapV9GKgpnjI2umLt7ciMynkavtSwEquVsqTvWz6QNX8s8tTizrukJdSMyz5Zvg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
